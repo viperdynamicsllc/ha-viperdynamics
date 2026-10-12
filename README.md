@@ -5,8 +5,8 @@ Discover and control Viper Dynamics smart displays from Home Assistant over your
 | Device | Firmware with HA support | Controls |
 |---|---|---|
 | Stargate P1S | 1.1.0 | Gate open/close, mode, brightness / screen off, dismiss alarm, restart |
-| Stargate P3M | 7.0.3 | Mode, brightness / screen off, auto-brightness, alarm volume, test/dismiss alarm, restart, firmware updates |
-| Stargate P4X | 2.0.61 | Mode, brightness / screen off, auto-brightness, screen tilt, alarm volume, test/dismiss alarm, restart, firmware updates |
+| Stargate P3M | 7.0.3 | Iris open/close (7.0.7+), mode, brightness / screen off, auto-brightness, alarm volume, test/dismiss alarm, restart, firmware updates |
+| Stargate P4X | 2.0.61 | Iris open/close (2.0.62+), mode, brightness / screen off, auto-brightness, screen tilt, alarm volume, test/dismiss alarm, restart, firmware updates |
 | Nether Portal | 1.2.0 | Mode, brightness / screen off, auto-dim, player stats, restart |
 | Nether Portal 7 Pro | 2.1.31 | Mode, brightness / screen off, auto-dim, volume, alarm volume, sound, test/dismiss alarm, restart, firmware update notices |
 | WoW Dark Portal | v8+ | Mode, brightness / screen off, auto-dim, mascot, character sheet, restart |

@@ -1,5 +1,7 @@
 """Setup and entity tests."""
 
+from unittest.mock import patch
+
 from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
@@ -77,3 +79,21 @@ async def test_update_without_install(hass: HomeAssistant, mock_client) -> None:
 async def test_unload(hass: HomeAssistant, mock_client) -> None:
     entry = await _setup(hass)
     assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_reload_after_firmware_change(hass: HomeAssistant, mock_client) -> None:
+    entry = await _setup(hass)
+    coordinator = entry.runtime_data
+    assert hass.states.get("cover.p4x_1a2_gate") is not None
+
+    # Older firmware without the iris is upgraded to one that adds it.
+    mock_client.get_info.return_value = {**coordinator.info, "fw": "2.0.62"}
+    mock_client.get_state.return_value["update"]["installed"] = "2.0.62"
+    with patch.object(hass.config_entries, "async_schedule_reload") as reload:
+        await coordinator.async_refresh()
+    reload.assert_called_once_with(entry.entry_id)
+
+    # Same firmware: no reload.
+    with patch.object(hass.config_entries, "async_schedule_reload") as reload:
+        await coordinator.async_refresh()
+    reload.assert_not_called()
