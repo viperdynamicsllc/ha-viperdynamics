@@ -1,4 +1,4 @@
-"""Number entities: brightness, volumes, screen rotation."""
+"""Number entities: brightness, volumes, chevron day/night levels, screen rotation."""
 
 from __future__ import annotations
 
@@ -42,6 +42,22 @@ NUMBERS = (
     ViperNumberDescription(
         key="alarm_volume",
         icon="mdi:alarm-bell",
+        native_min_value=0,
+        native_max_value=100,
+        native_unit_of_measurement=PERCENTAGE,
+        mode=NumberMode.SLIDER,
+    ),
+    ViperNumberDescription(
+        key="chevron_day",
+        icon="mdi:white-balance-sunny",
+        native_min_value=0,
+        native_max_value=100,
+        native_unit_of_measurement=PERCENTAGE,
+        mode=NumberMode.SLIDER,
+    ),
+    ViperNumberDescription(
+        key="chevron_night",
+        icon="mdi:weather-night",
         native_min_value=0,
         native_max_value=100,
         native_unit_of_measurement=PERCENTAGE,

@@ -20,6 +20,7 @@ PLATFORMS = [
     Platform.BUTTON,
     Platform.COVER,
     Platform.IMAGE,
+    Platform.LIGHT,
     Platform.NUMBER,
     Platform.SELECT,
     Platform.SENSOR,

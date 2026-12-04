@@ -25,22 +25,30 @@
     "select": {
       "mode": { "name": "Mode" },
       "clock_anim": { "name": "Clock animation" },
-      "mascot": { "name": "Mascot" }
+      "mascot": { "name": "Mascot" },
+      "chevron_mode": { "name": "Chevron mode" },
+      "chevron_dial": { "name": "Dialing method" },
+      "chevron_photo": { "name": "Photo Frame chevron effect" }
     },
     "number": {
       "brightness": { "name": "Brightness" },
       "volume": { "name": "Volume" },
       "alarm_volume": { "name": "Alarm volume" },
-      "rotation": { "name": "Screen tilt" }
+      "rotation": { "name": "Screen tilt" },
+      "chevron_day": { "name": "Chevron day brightness" },
+      "chevron_night": { "name": "Chevron night brightness" }
     },
     "switch": {
       "backlight_auto": { "name": "Automatic brightness" },
-      "sound": { "name": "Sound" }
+      "sound": { "name": "Sound" },
+      "wormhole_hum": { "name": "Wormhole hum" },
+      "chevron_auto": { "name": "Automatic chevron brightness" }
     },
     "cover": {
       "gate": { "name": "Gate" }
     },
     "button": {
+      "dial": { "name": "Dial new address" },
       "alarm_test": { "name": "Test alarm" },
       "alarm_ack": { "name": "Dismiss alarm" },
       "restart": { "name": "Restart" }
@@ -53,6 +61,9 @@
     },
     "image": {
       "product_photo": { "name": "Product photo" }
+    },
+    "light": {
+      "chevrons": { "name": "Chevrons" }
     }
   }
 }

@@ -1,4 +1,4 @@
-"""Select entities: display mode, clock animation, mascot."""
+"""Select entities: display mode, chevron options, clock animation, mascot."""
 
 from __future__ import annotations
 
@@ -20,30 +20,38 @@ async def async_setup_entry(
     coordinator = entry.runtime_data
     caps = coordinator.capabilities
     entities: list[SelectEntity] = []
-    if "mode" in caps and coordinator.info.get("modes"):
-        entities.append(ViperModeSelect(coordinator))
+    # Index-valued: the device reports the position in an /api/info list.
+    for key, options_key in (
+        ("mode", "modes"),
+        ("chevron_mode", "chevron_modes"),
+        ("chevron_dial", "chevron_dials"),
+        ("chevron_photo", "chevron_photo_effects"),
+    ):
+        if key in caps and coordinator.info.get(options_key):
+            entities.append(ViperIndexSelect(coordinator, key, options_key))
     for key, options_key in (("clock_anim", "clock_anims"), ("mascot", "mascots")):
         if key in caps and coordinator.info.get(options_key):
             entities.append(ViperListSelect(coordinator, key, options_key))
     async_add_entities(entities)
 
 
-class ViperModeSelect(ViperEntity, SelectEntity):
-    """Display mode; the device reports it as an index into info.modes."""
+class ViperIndexSelect(ViperEntity, SelectEntity):
+    """Option the device reports as an index into a list published in /api/info."""
 
-    def __init__(self, coordinator: ViperCoordinator) -> None:
-        super().__init__(coordinator, "mode")
-        self._attr_options = list(coordinator.info["modes"])
+    def __init__(self, coordinator: ViperCoordinator, key: str, options_key: str) -> None:
+        super().__init__(coordinator, key)
+        self._key = key
+        self._attr_options = list(coordinator.info[options_key])
 
     @property
     def current_option(self) -> str | None:
-        idx = self.coordinator.data.get("mode")
+        idx = self.coordinator.data.get(self._key)
         if isinstance(idx, int) and 0 <= idx < len(self.options):
             return self.options[idx]
         return None
 
     async def async_select_option(self, option: str) -> None:
-        await self.coordinator.async_control(mode=self.options.index(option))
+        await self.coordinator.async_control(**{self._key: self.options.index(option)})
 
 
 class ViperListSelect(ViperEntity, SelectEntity):

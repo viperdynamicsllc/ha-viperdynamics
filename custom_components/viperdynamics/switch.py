@@ -1,4 +1,4 @@
-"""Switch entities: automatic backlight, sound."""
+"""Switch entities: automatic backlight, sound, wormhole hum, automatic chevron brightness."""
 
 from __future__ import annotations
 
@@ -16,6 +16,8 @@ PARALLEL_UPDATES = 1
 SWITCHES = (
     SwitchEntityDescription(key="backlight_auto", icon="mdi:theme-light-dark"),
     SwitchEntityDescription(key="sound", icon="mdi:music-note"),
+    SwitchEntityDescription(key="wormhole_hum", icon="mdi:waveform"),
+    SwitchEntityDescription(key="chevron_auto", icon="mdi:theme-light-dark"),
 )
 
 

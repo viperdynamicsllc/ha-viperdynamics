@@ -18,7 +18,7 @@ The instance name is the device hostname (e.g. `P4X-1A2`).
 | `fw` | `2.0.58` | Firmware version. |
 | `api` | `1` | API version. |
 
-Model slugs: `stargate_p1s`, `stargate_p3m`, `stargate_p4x`, `nether_portal`,
+Model slugs: `stargate_p1s`, `stargate_p3m`, `stargate_p4x`, `stargate_p4z`, `nether_portal`,
 `nether_portal_7_pro`, `dark_portal`.
 
 ## `GET /api/info`
@@ -46,7 +46,8 @@ Model slugs: `stargate_p1s`, `stargate_p3m`, `stargate_p4x`, `nether_portal`,
 router sees, which differs from `id` on ESP32-P4 boards (Wi-Fi runs on a companion chip).
 
 Optional option lists, present only with the matching capability:
-`clock_anims` (array of strings), `mascots` (array of strings).
+`clock_anims` (array of strings), `mascots` (array of strings), `chevron_modes`,
+`chevron_dials`, `chevron_photo_effects` (arrays of strings; the matching state values are indexes into them).
 
 ## `GET /api/state`
 
@@ -60,6 +61,14 @@ Returns only keys for the device's capabilities.
 | `volume` | `volume` | int 0–100 | Media/sound volume. |
 | `alarm_volume` | `alarm_volume` | int 0–100 | |
 | `sound` | `sound` | bool | Sound effects enabled. |
+| `wormhole_hum` | `wormhole_hum` | bool | Hum while the wormhole is open. |
+| `chevron_mode` | `chevrons` / `chevron_mode` | int | Index into `info.chevron_modes` (`0` = off). |
+| `chevron_brightness` | `chevrons` | int 0–100 | Manual chevron level. |
+| `chevron_color` | `chevrons` | [int, int, int] | RGB, 0–255 each. |
+| `chevron_auto` | `chevron_auto` | bool | Sunrise/sunset switches between the day and night levels. |
+| `chevron_day`, `chevron_night` | same | int 0–100 | Levels used while `chevron_auto` is on. |
+| `chevron_dial` | `chevron_dial` | int | Index into `info.chevron_dials`. |
+| `chevron_photo` | `chevron_photo` | int | Index into `info.chevron_photo_effects`: chevron effect in Photo Frame mode. |
 | `rotation` | `rotation` | int | Screen tilt, `rotation_min`..`rotation_max`. |
 | `gate` | `gate` | object | `{"open": bool, "busy": bool}` |
 | `clock_anim` | `clock_anim` | string | One of `info.clock_anims`. |
@@ -83,11 +92,15 @@ so `update.latest` fills in shortly after Home Assistant connects.
 | `brightness` | int 0–100. `0` turns the backlight fully off (see below). Other values set the manual level, raised to the panel's lowest usable level if needed, and turn `backlight_auto` off unless the same request sets it. |
 | `backlight_auto` | bool |
 | `volume`, `alarm_volume` | int 0–100 |
-| `sound` | bool |
+| `sound`, `wormhole_hum`, `chevron_auto` | bool |
+| `chevron_mode`, `chevron_dial`, `chevron_photo` | int (index) |
+| `chevron_brightness` | int 0–100. Turns `chevron_auto` off unless the same request sets it. |
+| `chevron_color` | [r, g, b] |
+| `chevron_day`, `chevron_night` | int 0–100 |
 | `rotation` | int |
 | `gate` | `"open"` \| `"close"` \| `"toggle"` |
 | `clock_anim`, `mascot` | string |
-| `action` | `"alarm_test"` \| `"alarm_ack"` \| `"restart"` \| `"install_update"` (each needs the same-named capability; `install_update` needs `ota`) |
+| `action` | `"alarm_test"` \| `"alarm_ack"` \| `"restart"` \| `"install_update"` \| `"dial"` (each needs the same-named capability; `install_update` needs `ota`). `dial` shuts down an open wormhole, then dials a new address. |
 
 ### Backlight off (required for every device with `brightness`)
 
