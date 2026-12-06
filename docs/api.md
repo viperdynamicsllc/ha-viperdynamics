@@ -68,7 +68,7 @@ Returns only keys for the device's capabilities.
 | `chevron_auto` | `chevron_auto` | bool | Sunrise/sunset switches between the day and night levels. |
 | `chevron_day`, `chevron_night` | same | int 0–100 | Levels used while `chevron_auto` is on. |
 | `chevron_dial` | `chevron_dial` | int | Index into `info.chevron_dials`. |
-| `chevron_photo` | `chevron_photo` | int | Index into `info.chevron_photo_effects`: chevron effect in Photo Frame mode. |
+| `chevron_photo` | `chevron_photo` | int | Index into `info.chevron_photo_effects`: chevron effect in Photo Frame and Clock modes. |
 | `rotation` | `rotation` | int | Screen tilt, `rotation_min`..`rotation_max`. |
 | `gate` | `gate` | object | `{"open": bool, "busy": bool}` |
 | `clock_anim` | `clock_anim` | string | One of `info.clock_anims`. |

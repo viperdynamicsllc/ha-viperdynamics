@@ -68,7 +68,7 @@ async def test_p4z_entities(hass: HomeAssistant, mock_client) -> None:
     assert light.attributes["brightness"] == 255
     assert hass.states.get("select.p4z_1a2_chevron_mode").state == "Always on"
     assert hass.states.get("select.p4z_1a2_dialing_method").state == "Rotary"
-    assert hass.states.get("select.p4z_1a2_photo_frame_chevron_effect").state == "Fairy lights"
+    assert hass.states.get("select.p4z_1a2_photo_frame_and_clock_chevron_effect").state == "Fairy lights"
     assert hass.states.get("switch.p4z_1a2_automatic_chevron_brightness").state == "on"
     assert hass.states.get("number.p4z_1a2_chevron_day_brightness").state == "80"
     assert hass.states.get("number.p4z_1a2_chevron_night_brightness").state == "20"
@@ -105,7 +105,7 @@ async def test_p4z_controls(hass: HomeAssistant, mock_client) -> None:
     ctl.assert_awaited_with(chevron_dial=0)
 
     await call("select", "select_option",
-               {"entity_id": "select.p4z_1a2_photo_frame_chevron_effect", "option": "Candlelight"})
+               {"entity_id": "select.p4z_1a2_photo_frame_and_clock_chevron_effect", "option": "Candlelight"})
     ctl.assert_awaited_with(chevron_photo=6)
 
     await call("switch", "turn_off", {"entity_id": "switch.p4z_1a2_automatic_chevron_brightness"})

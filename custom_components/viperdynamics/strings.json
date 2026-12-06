@@ -28,7 +28,7 @@
       "mascot": { "name": "Mascot" },
       "chevron_mode": { "name": "Chevron mode" },
       "chevron_dial": { "name": "Dialing method" },
-      "chevron_photo": { "name": "Photo Frame chevron effect" }
+      "chevron_photo": { "name": "Photo Frame and Clock chevron effect" }
     },
     "number": {
       "brightness": { "name": "Brightness" },
