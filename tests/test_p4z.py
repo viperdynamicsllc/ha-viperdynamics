@@ -11,7 +11,7 @@ from custom_components.viperdynamics.const import DOMAIN
 from .conftest import INFO, STATE
 
 SOUND_CAPS = ["sound", "volume", "wormhole_hum"]
-CHEVRON_CAPS = ["dial", "chevrons", "chevron_mode", "chevron_auto", "chevron_day",
+CHEVRON_CAPS = ["gate_interval", "dial", "chevrons", "chevron_mode", "chevron_auto", "chevron_day",
                 "chevron_night", "chevron_dial", "chevron_photo"]
 
 P4Z_INFO = {
@@ -39,6 +39,7 @@ P4Z_STATE = {
     "chevron_night": 20,
     "chevron_dial": 1,
     "chevron_photo": 1,
+    "gate_interval": 38,
 }
 
 
@@ -116,6 +117,10 @@ async def test_p4z_controls(hass: HomeAssistant, mock_client) -> None:
 
     await call("switch", "turn_off", {"entity_id": "switch.p4z_1a2_wormhole_hum"})
     ctl.assert_awaited_with(wormhole_hum=False)
+
+    assert hass.states.get("number.p4z_1a2_gate_re_establish_interval").state == "38"
+    await call("number", "set_value", {"entity_id": "number.p4z_1a2_gate_re_establish_interval", "value": 15})
+    ctl.assert_awaited_with(gate_interval=15)
 
     await call("number", "set_value", {"entity_id": "number.p4z_1a2_volume", "value": 40})
     ctl.assert_awaited_with(volume=40)

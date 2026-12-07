@@ -70,6 +70,7 @@ Returns only keys for the device's capabilities.
 | `chevron_dial` | `chevron_dial` | int | Index into `info.chevron_dials`. |
 | `chevron_photo` | `chevron_photo` | int | Index into `info.chevron_photo_effects`: chevron effect in Photo Frame and Clock modes. |
 | `rotation` | `rotation` | int | Screen tilt, `rotation_min`..`rotation_max`. |
+| `gate_interval` | `gate_interval` | int 1–60 | Minutes between Continuous Stargate re-opens (the wormhole re-establishes when the minute is a multiple of it). |
 | `gate` | `gate` | object | `{"open": bool, "busy": bool}` |
 | `clock_anim` | `clock_anim` | string | One of `info.clock_anims`. |
 | `mascot` | `mascot` | string | One of `info.mascots`. |
@@ -98,6 +99,7 @@ so `update.latest` fills in shortly after Home Assistant connects.
 | `chevron_color` | [r, g, b] |
 | `chevron_day`, `chevron_night` | int 0–100 |
 | `rotation` | int |
+| `gate_interval` | int 1–60 (minutes) |
 | `gate` | `"open"` \| `"close"` \| `"toggle"` |
 | `clock_anim`, `mascot` | string |
 | `action` | `"alarm_test"` \| `"alarm_ack"` \| `"restart"` \| `"install_update"` \| `"dial"` (each needs the same-named capability; `install_update` needs `ota`). `dial` shuts down an open wormhole, then dials a new address. |

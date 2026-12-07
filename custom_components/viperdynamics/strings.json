@@ -35,6 +35,7 @@
       "volume": { "name": "Volume" },
       "alarm_volume": { "name": "Alarm volume" },
       "rotation": { "name": "Screen tilt" },
+      "gate_interval": { "name": "Gate re-establish interval" },
       "chevron_day": { "name": "Chevron day brightness" },
       "chevron_night": { "name": "Chevron night brightness" }
     },

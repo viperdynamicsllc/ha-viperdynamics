@@ -1,11 +1,11 @@
-"""Number entities: brightness, volumes, chevron day/night levels, screen rotation."""
+"""Number entities: brightness, volumes, chevron day/night levels, screen rotation, gate interval."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
 from homeassistant.components.number import NumberEntity, NumberEntityDescription, NumberMode
-from homeassistant.const import PERCENTAGE, EntityCategory
+from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
@@ -72,6 +72,15 @@ NUMBERS = (
         entity_category=EntityCategory.CONFIG,
         min_key="rotation_min",
         max_key="rotation_max",
+    ),
+    ViperNumberDescription(
+        key="gate_interval",
+        icon="mdi:timer-refresh-outline",
+        native_min_value=1,
+        native_max_value=60,
+        native_unit_of_measurement=UnitOfTime.MINUTES,
+        mode=NumberMode.BOX,
+        entity_category=EntityCategory.CONFIG,
     ),
 )
 
